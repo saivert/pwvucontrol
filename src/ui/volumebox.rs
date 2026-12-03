@@ -76,6 +76,9 @@ mod imp {
         fn constructed(&self) {
             self.parent_constructed();
 
+            let obj = self.obj();
+            obj.label_row(&*obj);
+
             self.revealer.connect_child_revealed_notify(clone!(#[weak(rename_to = widget)] self, move |_| {
                 widget.obj().grab_focus();
             }));
@@ -204,5 +207,17 @@ glib::wrapper! {
 impl PwVolumeBox {
     pub(crate) fn set_level(&self, level: f32) {
         self.imp().level.set(level);
+    }
+
+    /// Name `row` after this box's title and describe it by its subtitle.
+    ///
+    /// A list row has no accessible name of its own, so without this a screen reader
+    /// announces the row by whatever it finds inside, such as the mute button.
+    pub(crate) fn label_row(&self, row: &impl IsA<gtk::Accessible>) {
+        let imp = self.imp();
+        row.update_relation(&[
+            gtk::accessible::Relation::LabelledBy(&[imp.title_label.upcast_ref()]),
+            gtk::accessible::Relation::DescribedBy(&[imp.subtitle_label.upcast_ref()]),
+        ]);
     }
 }
