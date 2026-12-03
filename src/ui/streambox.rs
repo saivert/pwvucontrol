@@ -52,6 +52,7 @@ mod imp {
             let item = obj.node_object();
 
             self.volumebox.set_node_object(&item);
+            self.volumebox.label_row(&*obj);
 
             let defaultnodesapi = manager.default_nodes_api();
             let widget = self.obj();

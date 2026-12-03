@@ -64,6 +64,7 @@ mod imp {
             let item = obj.node_object().expect("nodeobj");
 
             self.volumebox.set_node_object(&item);
+            self.volumebox.label_row(&*obj);
 
             if matches!(item.nodetype(), NodeType::Sink) {
                 self.volumebox.imp().volume_scale.connect_volume_notify(|_| {
